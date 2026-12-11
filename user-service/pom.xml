@@ -6,7 +6,7 @@
 	<parent>
 		<groupId>org.springframework.boot</groupId>
 		<artifactId>spring-boot-starter-parent</artifactId>
-			<version>3.5.14</version>
+		<version>3.5.14</version>
 		<relativePath /> <!-- lookup parent from repository -->
 	</parent>
 	<groupId>com.ott</groupId>
@@ -52,10 +52,6 @@
 	<dependencies>
 		<dependency>
 			<groupId>org.springframework.boot</groupId>
-			<artifactId>spring-boot-starter-actuator</artifactId>
-		</dependency>
-		<dependency>
-			<groupId>org.springframework.boot</groupId>
 			<artifactId>spring-boot-starter-security</artifactId>
 		</dependency>
 		<dependency>
@@ -66,11 +62,12 @@
 			<groupId>org.springframework.boot</groupId>
 			<artifactId>spring-boot-starter-web</artifactId>
 		</dependency>
-	<!--	<dependency>
+		<!--	<dependency>
 			<groupId>org.springframework.cloud</groupId>
-			   <artifactId>spring-cloud-starter-gateway</artifactId> deprecated with spring-cloud version 2025.x
+			   <artifactId>spring-cloud-starter-gateway</artifactId> deprecated with
+		spring-cloud version 2025.x
 			<artifactId>spring-cloud-starter-gateway-server-webflux</artifactId>
-		</dependency>--> 
+		</dependency>-->
 		<!-- MySQL Driver - to connect to MySQL -->
 		<dependency>
 			<groupId>com.mysql</groupId>
@@ -115,6 +112,28 @@
 			<version>0.11.5</version>
 			<scope>runtime</scope>
 		</dependency>
+
+
+		<!--  Monitoring Dependency -->
+		<!-- Spring Boot Actuator
+     PURPOSE: Exposes /actuator/health, /actuator/metrics, /actuator/prometheus
+     CONNECTS TO: Prometheus scrapes /actuator/prometheus endpoint -->
+		<dependency>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-starter-actuator</artifactId>
+		</dependency>
+
+		<!-- Micrometer Prometheus Registry
+     PURPOSE: Converts Spring Boot metrics to Prometheus format
+     WITHOUT THIS: /actuator/prometheus endpoint returns 404
+     WITH THIS: Returns metrics like:
+       http_server_requests_seconds_count{uri="/catalog/plans"} 42
+       jvm_memory_used_bytes{area="heap"} 123456789 -->
+		<dependency>
+			<groupId>io.micrometer</groupId>
+			<artifactId>micrometer-registry-prometheus</artifactId>
+		</dependency>
+		<!--  EOf- Monitoring Dependency -->
 	</dependencies>
 
 	<build>
