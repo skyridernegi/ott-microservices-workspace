@@ -33,7 +33,30 @@ public class AuthService {
     public AuthService(UserRepository r, JwtUtil j, PasswordEncoder p) {
         userRepository = r; jwtUtil = j; passwordEncoder = p;
     }
+    public AuthResponse refreshToken(String refreshToken) {
+        // 1. Validate the incoming token
+        if (!jwtUtil.isValid(refreshToken)) {
+            throw new RuntimeException("Invalid or expired refresh token");
+        }
 
+        // 2. Extract username and load the user
+        String username = jwtUtil.extractUsername(refreshToken);
+        User user = userRepository.findByUsername(username)
+                .orElseThrow(() -> new RuntimeException("User not found"));
+
+        // 3. Pass only the required fields
+        String newAccessToken = jwtUtil.generateToken(user.getUsername(), user.getRole().name();
+
+        // 4. Return AuthResponse
+        return new AuthResponse(
+                newAccessToken,
+                user.getUserId(),
+                user.getUsername(),
+                user.getEmail(),
+                user.getRole().name()
+        );
+//        user.getRole().name()
+    }
     /** LOGIN: Validates credentials, returns JWT token */
     public AuthResponse login(LoginRequest req) {
         User user = userRepository.findByUsername(req.getUsername())

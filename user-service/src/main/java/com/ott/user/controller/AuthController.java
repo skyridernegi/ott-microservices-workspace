@@ -52,8 +52,13 @@ public class AuthController {
         return ResponseEntity.ok(authService.getUserById(userId));
     }
     
-    @GetMapping("/me")
+    @GetMapping("/getall")
     public ResponseEntity<?> getMe() {
         return ResponseEntity.ok(authService.getUsers());
+    }
+    
+    @PostMapping("/refresh")
+    public ResponseEntity<AuthResponse> refresh(@RequestBody RefreshTokenRequest req) {
+        return ResponseEntity.ok(authService.refreshToken(req.getRefreshToken()));
     }
 }
